@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0a2534">
+    <title>Which mollusc are you? · SNAIL-AI</title>
+    <link rel="icon" href="./assets/images/snail-mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/styles/aquarium.css?v=7">
+    <link rel="stylesheet" href="./assets/styles/quiz.css?v=3">
+    <script src="./assets/scripts/quiz.js" defer></script>
+  </head>
+  <body class="content-page quiz-page">
+    <header class="masthead">
+      <a class="brand" href="./index.html" aria-label="SNAIL-AI home">
+        <img src="./assets/images/snail-mark.svg" alt="" width="33" height="33">
+        SNAIL-AI
+      </a>
+      <a class="quiz-home" href="./index.html"><span aria-hidden="true">←</span> Back to the ocean</a>
+    </header>
+    <main class="quiz-shell">
+      <h1>Which mollusc are you?</h1>
+      <noscript><p>Enable JavaScript to take the quiz.</p></noscript>
+      <section class="quiz-panel" id="quiz-step" aria-label="Quiz questions" hidden>
+        <div class="quiz-progress">
+          <span id="quiz-progress-text"></span>
+          <progress id="quiz-progress" aria-label="Quiz progress"></progress>
+        </div>
+        <form id="quiz-form">
+          <fieldset>
+            <legend id="quiz-question" tabindex="-1"></legend>
+            <div class="quiz-choices" id="quiz-choices"></div>
+          </fieldset>
+          <div class="quiz-actions">
+            <button class="quiz-back" id="quiz-back" type="button" hidden>Previous question</button>
+            <button class="quiz-primary" id="quiz-next" type="submit" disabled>Next question</button>
+          </div>
+        </form>
+      </section>
+      <section class="quiz-panel quiz-result" id="quiz-result" aria-labelledby="quiz-match" hidden>
+        <h2 id="quiz-match" tabindex="-1"></h2>
+        <canvas id="quiz-specimen" aria-hidden="true" hidden></canvas>
+        <p id="quiz-detail"></p>
+        <button class="quiz-primary" id="quiz-replay" type="button">Play again</button>
+      </section>
+    </main>
+  </body>
+</html>

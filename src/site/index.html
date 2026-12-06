@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="SNAIL-AI is a Boston University research lab led by Prof. Naomi Saphra. We study language modeling, interpretability, and training dynamics."
+    >
+    <meta name="theme-color" content="#0a2534">
+    <title>SNAIL-AI</title>
+    <link rel="icon" href="./assets/images/snail-mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/styles/aquarium.css?v=7">
+    <script src="./assets/scripts/aquarium.js" defer></script>
+    <noscript><style>#stage-status { display: none; }</style></noscript>
+  </head>
+  <body class="opening">
+    <header class="masthead">
+      <div class="brand">
+        <img src="./assets/images/snail-mark.svg" alt="" width="33" height="33">
+        <span>SNAIL-AI</span>
+      </div>
+    </header>
+
+    <main class="world" id="stage">
+      <h1 class="visually-hidden">SNAIL-AI underwater world</h1>
+      <canvas
+        id="ocean"
+        tabindex="0"
+        aria-label="Underwater world with marine animals"
+        aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home"
+      ></canvas>
+      <p class="stage-status" id="stage-status" role="status">Loading the ocean view…</p>
+      <noscript>
+        <p class="stage-status">Enable JavaScript to view the ocean scene.</p>
+      </noscript>
+      <a id="hermit-crab-link" href="./quiz.html" aria-label="Investigate the hermit crab" hidden></a>
+
+      <nav class="destinations" id="destinations" aria-label="Explore SNAIL-AI">
+        <a class="destination" data-object="about" href="./about.html">
+          <span class="destination-art" aria-hidden="true"></span>
+          <span>About</span>
+        </a>
+        <a class="destination" data-object="blog" href="./blog.html">
+          <span class="destination-art" aria-hidden="true"></span>
+          <span>Blog</span>
+        </a>
+        <a class="destination" data-object="people" href="./people.html">
+          <span class="destination-art" aria-hidden="true"></span>
+          <span>People</span>
+        </a>
+        <a class="destination" data-object="publications" href="./publications.html">
+          <span class="destination-art" aria-hidden="true"></span>
+          <span>Publications</span>
+        </a>
+      </nav>
+    </main>
+  </body>
+</html>

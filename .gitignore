@@ -1,0 +1,6 @@
+node_modules/
+/dist/
+/.local/
+.DS_Store
+/people-1440.png
+/scene-390-opening.png
