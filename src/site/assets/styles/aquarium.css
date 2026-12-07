@@ -88,7 +88,7 @@ a {
 
 .brand {
   pointer-events: auto;
-  font-size: 0.95rem;
+  font-size: clamp(1rem, 0.75rem + 1vw, 1.3rem);
   font-weight: 700;
   letter-spacing: 0.045em;
   white-space: nowrap;
@@ -424,10 +424,6 @@ a {
 @media (max-width: 37rem) {
   .masthead {
     min-height: 3.85rem;
-  }
-
-  .brand {
-    font-size: 0.84rem;
   }
 
   .page-nav a {
