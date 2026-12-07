@@ -11,8 +11,7 @@
     <title>SNAIL-AI</title>
     <link rel="icon" href="./assets/images/snail-mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./assets/styles/aquarium.css?v=8">
-    <script src="./assets/scripts/aquarium.js" defer></script>
-    <noscript><style>#stage-status { display: none; }</style></noscript>
+    <script src="./assets/scripts/aquarium.js?v=2" defer></script>
   </head>
   <body class="opening">
     <header class="masthead">
@@ -26,8 +25,9 @@
         tabindex="0"
         aria-label="Underwater world with marine animals"
         aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home"
+        hidden
       ></canvas>
-      <p class="stage-status" id="stage-status" role="status">Loading the ocean view…</p>
+      <p class="stage-status" id="stage-status" role="status" hidden>The ocean view needs a browser with WebGL enabled.</p>
       <noscript>
         <p class="stage-status">Enable JavaScript to view the ocean scene.</p>
       </noscript>

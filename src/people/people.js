@@ -58,7 +58,7 @@ function frameCamera(camera, aspect, halfHeight) {
   camera.updateProjectionMatrix();
 }
 
-async function startPeople() {
+function startPeople() {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -76,21 +76,22 @@ async function startPeople() {
   let renderHeight = 0;
 
   function render(pair) {
-    const { view, context } = pair;
+    const { view, canvas } = pair;
     const width = view.clientWidth;
     const height = view.clientHeight;
     if (!width || !height) return;
     if (width !== renderWidth || height !== renderHeight) {
       renderer.setSize(width, height, false);
+      const aspect = width / height;
+      frameCamera(camera, aspect, Math.max(1.10, 2.0 / aspect));
       renderWidth = width;
       renderHeight = height;
     }
-    const aspect = width / height;
-    frameCamera(camera, aspect, Math.max(1.10, 2.0 / aspect));
+    const context = (pair.context ??= canvas.getContext("2d"));
+    if (!context) throw new Error("Could not create a model card canvas");
     const { scene } = (pair.models ??= makePair(pair.card));
     renderer.render(scene, camera);
 
-    const { canvas } = context;
     if (canvas.width !== source.width || canvas.height !== source.height) {
       canvas.width = source.width;
       canvas.height = source.height;
@@ -107,7 +108,13 @@ async function startPeople() {
     if (frame !== null) return;
     frame = requestAnimationFrame(() => {
       frame = null;
-      for (const pair of pending) render(pair);
+      try {
+        for (const pair of pending) render(pair);
+      } catch (error) {
+        preloadObserver.disconnect();
+        resizeObserver.disconnect();
+        showModelError(error);
+      }
       pending.clear();
     });
   }
@@ -115,9 +122,7 @@ async function startPeople() {
   for (const card of cards) {
     const view = card.querySelector(".person-view");
     const canvas = document.createElement("canvas");
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("Could not create a model card canvas");
-    const pair = { card, view, context, models: null, width: 0, height: 0 };
+    const pair = { card, view, canvas, context: null, models: null, width: 0, height: 0 };
     pairs.set(view, pair);
     canvas.setAttribute("aria-hidden", "true");
     view.append(canvas);
@@ -130,7 +135,7 @@ async function startPeople() {
     });
   }
 
-  const observer = new ResizeObserver((entries) => {
+  const resizeObserver = new ResizeObserver((entries) => {
     for (const { target } of entries) {
       const pair = pairs.get(target);
       if (target.clientWidth !== pair.width || target.clientHeight !== pair.height) {
@@ -138,21 +143,35 @@ async function startPeople() {
       }
     }
   });
-  const openingOrder = [...pairs.values()].map((pair) => {
-    const rect = pair.view.getBoundingClientRect();
-    return { pair, visible: rect.bottom > 0 && rect.top < window.innerHeight };
-  }).sort((a, b) => Number(b.visible) - Number(a.visible));
+  const preloadObserver = new IntersectionObserver((entries, observer) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      resizeObserver.observe(target);
+      requestRender(pairs.get(target));
+    }
+  }, { rootMargin: "360px 0px" });
 
-  for (const { pair, visible } of openingOrder) {
-    // Give the page a chance to paint between cards outside the opening view.
-    if (!visible) await new Promise((resolve) => setTimeout(resolve, 0));
-    render(pair);
-    observer.observe(pair.view);
+  // Paint the first pair even on screens where the photo fills the opening view.
+  for (const pair of pairs.values()) {
+    const { top, bottom } = pair.view.getBoundingClientRect();
+    if (pair.card === cards[0] || (top < window.innerHeight && bottom > 0)) {
+      render(pair);
+      resizeObserver.observe(pair.view);
+    } else {
+      preloadObserver.observe(pair.view);
+    }
   }
 }
 
-startPeople().catch((error) => {
+function showModelError(error) {
   console.error("Could not render the People page models", error);
   for (const view of document.querySelectorAll(".person-view")) view.hidden = true;
   status.hidden = false;
-});
+}
+
+try {
+  startPeople();
+} catch (error) {
+  showModelError(error);
+}

@@ -32,7 +32,7 @@ The hermit crab is the discoverable entrance to the mollusc quiz. It patrols the
 
 ## People
 
-- Start with the unlabelled group photo at `src/site/assets/images/people/snail-group-cropped.jpg`. Show one person per row, with a turnable 3D figure beside their specimen. Preserve the canvas inside each card and the shared WebGL renderer in `src/people/people.js`. Paint the cards during startup so scrolling simply reveals them. Keep keyboard and drag rotation available, with instructions available to assistive technology.
+- Start with the unlabelled group photo at `src/site/assets/images/people/snail-group-cropped.jpg`. Show one person per row, with a turnable 3D figure beside their specimen. Preserve the canvas inside each card and the shared WebGL renderer in `src/people/people.js`. Paint the first pair and any visible cards during startup. Prepare the other cards as they approach the viewport. Keep keyboard and drag rotation available, with instructions available to assistive technology.
 - Use original, simple vinyl-toy proportions. Give the figures rounded rectangular heads and solid black eyes. Let hairstyles, facial hair, outfits, and clear spectacles from the photo references carry the likeness. Keep faces mouthless and eyes visible.
 - Use the university and designation for People role labels. Check `src/site/people.html` for the roster and `src/people/person-looks.js` for the current looks.
 

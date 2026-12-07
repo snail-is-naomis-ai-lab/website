@@ -160,7 +160,7 @@ function startOcean() {
   navigation.update(time.value, 0, !reducedMotion.matches);
   quizEntrance.update(0, !reducedMotion.matches);
   render();
-  status.hidden = true;
+  canvas.hidden = false;
   syncView();
   new ResizeObserver(resize).observe(stage);
 
@@ -214,5 +214,5 @@ try {
   console.error("Could not start the ocean view", error);
   delete stage.dataset.ready;
   canvas.hidden = true;
-  status.textContent = "The ocean view needs a browser with WebGL enabled.";
+  status.hidden = false;
 }

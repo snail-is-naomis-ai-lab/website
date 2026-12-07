@@ -53,7 +53,10 @@ function blend(a, b, width) {
 }
 
 function ellipsoid(x, y, z, rx, ry, rz) {
-  return (1 - Math.hypot(x / rx, y / ry, z / rz)) * Math.min(rx, ry, rz);
+  const nx = x / rx;
+  const ny = y / ry;
+  const nz = z / rz;
+  return (1 - Math.sqrt(nx * nx + ny * ny + nz * nz)) * Math.min(rx, ry, rz);
 }
 
 function buildBody(arms, material, miniature, crawling) {
@@ -83,7 +86,10 @@ function buildBody(arms, material, miniature, crawling) {
           const ax = min.x + ix * step.x - start.x;
           const t = THREE.MathUtils.clamp((ax * delta.x + ay * delta.y + az * delta.z) *
             inverseLengthSquared, 0, 1);
-          const distance = Math.hypot(ax - t * delta.x, ay - t * delta.y, az - t * delta.z);
+          const dx = ax - t * delta.x;
+          const dy = ay - t * delta.y;
+          const dz = az - t * delta.z;
+          const distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
           const index = iz * slice + iy * resolution + ix;
           armField[index] = Math.max(armField[index],
             THREE.MathUtils.lerp(startRadius, endRadius, t) - distance);
