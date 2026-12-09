@@ -294,6 +294,44 @@ a {
   line-height: 1.65;
 }
 
+.publication-list {
+  display: grid;
+  gap: 1.35rem;
+  max-width: 44rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.publication-title {
+  margin: 0 0 0.18rem;
+  font: 600 clamp(1.13rem, 1rem + 0.56vw, 1.32rem) / 1.4 var(--body-font);
+}
+
+.publication-title a {
+  text-decoration-color: var(--muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.publication-title a:hover,
+.publication-title a:focus-visible {
+  color: var(--glow);
+  text-decoration-color: currentColor;
+}
+
+.publication-venue,
+.page-copy .publication-authors {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.page-copy .publication-authors {
+  margin: 0;
+  line-height: 1.45;
+}
+
 .people-page h1 {
   margin-bottom: 0.65rem;
 }

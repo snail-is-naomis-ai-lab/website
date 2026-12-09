@@ -18,17 +18,21 @@ Start with `src/site/` for page copy, styles, and published assets. The Three.js
 ## Ocean and navigation
 
 - Open on an underwater world across the viewport, with a visible water surface, a sandy floor, and rising bubbles. Reuse the softly stylized specimen models in the ocean, People gallery, and fishbowl. Give each species recognizable shapes and plausible movement. Check octopus limbs for clipping as it crawls.
-- Use the seabed for the common octopus and cone snail, the sponge for the sea bunny, and the algal frond for the leaf sheep. The dumbo octopus, lantern squid, and chambered nautilus swim through separate water paths. The blue dragon drifts upside down at the water surface. Keep the `C. elegans` culture in its dish beside the bowl.
+- Use the seabed for the common octopus and cone snail, the sponge for the sea bunny, and the algal frond for the leaf sheep. The dumbo octopus, lantern squid, and chambered nautilus swim through separate water paths. The blue dragon drifts upside down at the water surface.
 - Keep camera zoom on the home page. Use wheel, pinch, and keyboard input on the canvas. Keep the visible interface focused on the scene and its four page links. Verify that zooming back out and recentering after a downward drag brings the water surface and blue dragon back into view. Keep visible space between the navigation objects and the animals and preserve reduced-motion support.
 
 | Page | Home object and response |
 | --- | --- |
 | About | A snail retracts into its shell on hover or focus. |
 | Blog | A longfin squid, ink bottle, and quill. The squid releases an ink cloud on hover or focus. The lantern squid remains the distinct specimen paired with Nishkal. |
-| People | A rotating, populated fishbowl tilts gently and ripples on hover or focus. Put the `C. elegans` dish close to the bowl, nearly overlapping its edge like a magnified view. |
+| People | A rotating fishbowl with eight marine specimens tilts gently and ripples on hover or focus. The header icon shows the same bowl. |
 | Publications | A closed oyster opens on hover or focus to reveal its pearl. |
 
 The hermit crab is the discoverable entrance to the mollusc quiz. It patrols the greenish rock on the middle left and emerges from its shell on interaction. Keep the crab as the only site navigation to the quiz and preserve the quiz's `noindex` tag.
+
+## Publications
+
+- Use a compact list ordered newest first, with each linked title and its year and venue above the authors. Verify author order and venue against the paper or proceedings. Use a proceedings link when available and an author-provided paper link otherwise.
 
 ## People
 

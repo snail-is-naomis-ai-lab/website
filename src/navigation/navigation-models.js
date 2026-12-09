@@ -179,41 +179,13 @@ function makeBowlRipples(waterline) {
   return { group, update };
 }
 
-function makeElegansDish() {
-  const dish = new THREE.Group();
-  dish.name = "C. elegans culture dish";
-  const agarHeight = 0.017;
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.264, 0.015, 10, 48), glaze(0xb4cfbf, 0.31));
-  const base = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.272, 0.256, 0.045, 48), glaze(0x7f9c95, 0.38),
-  );
-  const agar = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.248, 0.248, 0.016, 48), glaze(0x594442, 0.57),
-  );
-  base.position.y = -0.017;
-  agar.position.y = agarHeight - 0.008;
-  rim.rotation.x = -Math.PI / 2;
-  rim.position.y = 0.024;
-  dish.add(base, agar, rim);
-
-  const update = addMovingSpecimen(dish, "elegans", {
-    center: [0, 0, 0], range: [0.011, 0.012], span: 0.416, period: 16,
-    phase: 0.1, heading: 0.16, floor: () => agarHeight,
-  });
-  dish.position.set(0.445, -0.25, 0.46);
-  dish.rotation.set(1.07, 0, -0.12);
-  return { dish, update };
-}
-
 export function makePeopleBowl() {
   const model = new THREE.Group();
   const turntable = new THREE.Group();
   const bowl = new THREE.Group();
-  const { dish, update: updateWorm } = makeElegansDish();
-  turntable.position.x = -0.28;
   turntable.scale.setScalar(0.84);
   turntable.add(bowl);
-  model.add(turntable, dish);
+  model.add(turntable);
 
   const waterline = 0.227;
   const sandHeight = -0.462;
@@ -289,7 +261,6 @@ export function makePeopleBowl() {
     }],
   ];
   const updates = residents.map(([species, path]) => addMovingSpecimen(bowl, species, path));
-  updates.push(updateWorm);
   let strength = 0;
   let time = 0;
 
